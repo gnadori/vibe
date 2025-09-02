@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prisoner's Dilemma Algorithm Designer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/blockly/blockly.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Prisoner's Dilemma Algorithm Designer</h1>
+            <p>Create, test, and compete with your own prisoner's dilemma strategies!</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Algorithm Designer Section -->
+            <section class="designer-section">
+                <div class="section-header">
+                    <h2>🎨 Algorithm Designer</h2>
+                    <div class="controls">
+                        <button id="new-algorithm" class="btn btn-primary">New Algorithm</button>
+                        <button id="save-algorithm" class="btn btn-success">Save Algorithm</button>
+                        <button id="load-algorithm" class="btn btn-info">Load Algorithm</button>
+                        <button id="clear-workspace" class="btn btn-warning">Clear</button>
+                    </div>
+                </div>
+                <div id="blockly-workspace" class="blockly-container"></div>
+                <div class="algorithm-info">
+                    <h3>Algorithm: <span id="algorithm-name">Untitled Algorithm</span></h3>
+                    <div class="algorithm-stats">
+                        <span>Blocks Used: <span id="block-count">0</span></span>
+                        <span>Complexity: <span id="complexity-score">0</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testing Section -->
+            <section class="testing-section">
+                <div class="section-header">
+                    <h2>🧪 Algorithm Testing</h2>
+                    <div class="controls">
+                        <button id="test-algorithm" class="btn btn-primary">Test Algorithm</button>
+                        <button id="run-simulation" class="btn btn-success">Run Simulation</button>
+                    </div>
+                </div>
+                
+                <div class="test-config">
+                    <div class="config-group">
+                        <label for="opponent-strategy">Opponent Strategy:</label>
+                        <select id="opponent-strategy">
+                            <option value="always-cooperate">Always Cooperate</option>
+                            <option value="always-defect">Always Defect</option>
+                            <option value="tit-for-tat">Tit for Tat</option>
+                            <option value="random">Random</option>
+                            <option value="grudger">Grudger</option>
+                            <option value="pavlov">Pavlov</option>
+                        </select>
+                    </div>
+                    <div class="config-group">
+                        <label for="rounds">Number of Rounds:</label>
+                        <input type="number" id="rounds" value="100" min="1" max="1000">
+                    </div>
+                    <div class="config-group">
+                        <label for="noise">Noise Level:</label>
+                        <input type="range" id="noise" min="0" max="0.1" step="0.01" value="0">
+                        <span id="noise-value">0%</span>
+                    </div>
+                </div>
+
+                <div class="test-results">
+                    <div class="results-summary">
+                        <h3>Test Results</h3>
+                        <div class="score-display">
+                            <div class="score-item">
+                                <span class="label">Your Score:</span>
+                                <span id="your-score" class="score">0</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="label">Opponent Score:</span>
+                                <span id="opponent-score" class="score">0</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="label">Win Rate:</span>
+                                <span id="win-rate" class="score">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-log">
+                        <h4>Game Log</h4>
+                        <div id="game-log-content" class="log-content"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tournament Section -->
+            <section class="tournament-section">
+                <div class="section-header">
+                    <h2>🏆 Tournament Arena</h2>
+                    <div class="controls">
+                        <button id="create-tournament" class="btn btn-primary">Create Tournament</button>
+                        <button id="join-tournament" class="btn btn-success">Join Tournament</button>
+                        <button id="view-leaderboard" class="btn btn-info">Leaderboard</button>
+                    </div>
+                </div>
+
+                <div class="tournament-config">
+                    <div class="config-group">
+                        <label for="tournament-type">Tournament Type:</label>
+                        <select id="tournament-type">
+                            <option value="round-robin">Round Robin</option>
+                            <option value="elimination">Single Elimination</option>
+                            <option value="swiss">Swiss System</option>
+                        </select>
+                    </div>
+                    <div class="config-group">
+                        <label for="tournament-rounds">Rounds per Match:</label>
+                        <input type="number" id="tournament-rounds" value="200" min="50" max="500">
+                    </div>
+                </div>
+
+                <div class="tournament-results">
+                    <div class="leaderboard">
+                        <h3>Tournament Results</h3>
+                        <div id="leaderboard-content" class="leaderboard-list"></div>
+                    </div>
+                    <div class="tournament-stats">
+                        <h4>Tournament Statistics</h4>
+                        <div id="tournament-stats-content" class="stats-content"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Algorithm Library -->
+        <section class="algorithm-library">
+            <div class="section-header">
+                <h2>📚 Algorithm Library</h2>
+                <div class="controls">
+                    <button id="add-to-library" class="btn btn-primary">Add Current Algorithm</button>
+                </div>
+            </div>
+            <div id="library-content" class="library-grid"></div>
+        </section>
+
+        <!-- Help Modal -->
+        <div id="help-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>How to Play</h2>
+                <div class="help-content">
+                    <h3>🎯 Objective</h3>
+                    <p>Create algorithms that decide whether to cooperate or defect in the Prisoner's Dilemma. Your goal is to maximize your score over multiple rounds.</p>
+                    
+                    <h3>🎨 Building Algorithms</h3>
+                    <p>Use the Blockly interface to create your algorithm. Available blocks include:</p>
+                    <ul>
+                        <li><strong>If/Then/Else:</strong> Conditional logic</li>
+                        <li><strong>Opponent's Last Move:</strong> Check what your opponent did</li>
+                        <li><strong>My Last Move:</strong> Check what you did</li>
+                        <li><strong>Round Number:</strong> Current round information</li>
+                        <li><strong>Cooperate/Defect:</strong> Your decision</li>
+                        <li><strong>Random:</strong> Random decisions</li>
+                    </ul>
+                    
+                    <h3>🧪 Testing</h3>
+                    <p>Test your algorithm against different strategies to see how it performs. Adjust parameters like noise and rounds to simulate real tournament conditions.</p>
+                    
+                    <h3>🏆 Tournaments</h3>
+                    <p>Compete your algorithms in tournaments against other strategies. Track your performance and climb the leaderboard!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Button -->
+        <button id="help-button" class="help-btn">?</button>
+    </div>
+
+    <script src="blockly-custom-blocks.js"></script>
+    <script src="game-engine.js"></script>
+    <script src="algorithm-executor.js"></script>
+    <script src="tournament-manager.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
